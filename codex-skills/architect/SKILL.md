@@ -29,6 +29,10 @@ Use this skill to turn product intent or technical goals into a concrete design 
 4. Produce a design doc under `docs/plans/architect/<feature-name>.md`.
 5. Include problem statement, goals, non-goals, affected modules, data/control flow, implementation plan, test strategy, risks, and open questions.
 6. Stop at the approval point before creating tasks unless approval is already explicit.
+7. After the user accepts the design or direction, and before decomposition or implementation,
+   create or update an architecture decision record when the design includes a meaningful
+   architecture choice, tradeoff, or approved exception. The decision record must capture
+   context, decision, consequences, alternatives/reasoning, and link back to the design doc.
 
 ## Examine Workflow
 
@@ -40,12 +44,16 @@ Use this skill to turn product intent or technical goals into a concrete design 
 ## Decompose Workflow
 
 1. Confirm the design doc is approved or explicitly authorized for decomposition.
-2. Use `$decompose` to create an epic and task tree with dependencies.
-3. Store the design doc path in each bead's `--design` field.
-4. Keep tasks near 500 changed lines; split anything likely to exceed 1000 lines.
+2. Confirm any required architecture decision record exists or is updated for meaningful
+   architecture choices, tradeoffs, or approved exceptions.
+3. Use `$decompose` to create an epic and task tree with dependencies.
+4. Store the design doc path in each bead's `--design` field.
+5. Keep tasks near 500 changed lines; split anything likely to exceed 1000 lines.
 
 ## Output
 
 - Design docs go in `docs/plans/architect/`.
+- Architecture decision records go in the repository's decision-record location, commonly
+  `docs/architecture/decisions/`, and link back to the design doc.
 - Follow-up implementation work goes into beads, not markdown task lists.
 - Handoff should name the design doc, key risks, created bead IDs, and the next ready task.

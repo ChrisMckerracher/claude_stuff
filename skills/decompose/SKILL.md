@@ -10,11 +10,13 @@ Break a feature into a merge tree of tasks with proper dependencies.
 ## Process
 
 1. **Analyze** the design doc or feature description
-2. **Identify** natural boundaries (components, layers, files)
-3. **Plan** tasks targeting ~500 lines each (max 1000)
-4. **Create epic** with worktree (see Worktree Flow below)
-5. **Create tasks** with dependencies
-6. **Report** task tree to user
+2. **Confirm decision records** exist or are updated when the approved design includes a
+   meaningful architecture choice, tradeoff, or approved exception
+3. **Identify** natural boundaries (components, layers, files)
+4. **Plan** tasks targeting ~500 lines each (max 1000)
+5. **Create epic** with worktree (see Worktree Flow below)
+6. **Create tasks** with dependencies
+7. **Report** task tree to user
 
 ## Worktree Flow
 

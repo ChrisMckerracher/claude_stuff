@@ -128,13 +128,19 @@ Co-draft designs with human, decompose into merge trees.
 10. **Both must approve to proceed:**
     - If Product rejects → iterate on product fit (go to step 3)
     - If Code Review rejects → iterate on engineering principles (go to step 3)
-11. If both approve → decompose using `/decompose` scripts (**mandatory**, never raw `bd create`):
+11. After approval and before decomposition or implementation, create or update an
+    architecture decision record when the design includes a meaningful architecture choice,
+    tradeoff, or approved exception:
+    - Store it in the repository's decision-record location, commonly `docs/architecture/decisions/`
+    - Include context, decision, consequences, alternatives/reasoning, and a link back to the design doc
+    - Treat decision records as living references, not replacements for design docs
+12. If both approve → decompose using `/decompose` scripts (**mandatory**, never raw `bd create`):
     - Epic: `${CLAUDE_PLUGIN_ROOT}/scripts/decompose-init.sh "<feature>" "<desc>"`
       → creates epic bead + branch `epic/{epic_id}` + worktree `.worktrees/{epic_id}/` + `active-branch` label
     - Tasks (~500 lines each, max 1000): `${CLAUDE_PLUGIN_ROOT}/scripts/decompose-task.sh "$epic_id" "<title>" "<desc>" [blockers...]`
       → creates task bead + branch `task/{task_id}` from epic branch + blocker deps
     - Merge flow: `task/{id} → epic/{epic_id} → {checked-out branch}` (strictly upward, use `/merge-up`)
-12. Show tree with `/visualize`, confirm leaf tasks are parallelizable
+13. Show tree with `/visualize`, confirm leaf tasks are parallelizable
 
 **Output:** Design doc at `docs/plans/architect/<feature-name>.md` + worktree-based task tree
 
@@ -240,7 +246,9 @@ Use web search for technical research during design:
 If implementation is needed:
 1. Write design doc to `docs/plans/architect/<feature>.md`
 2. Spawn Product Agent for validation
-3. Use `/decompose` to create tasks
-4. Tasks are implemented by Coding Agent, not by you
+3. Create or update any required architecture decision record after approval and before
+   decomposition
+4. Use `/decompose` to create tasks
+5. Tasks are implemented by Coding Agent, not by you
 
 **If you find yourself using Edit/Write tools on non-design-doc files: STOP.**

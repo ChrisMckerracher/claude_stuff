@@ -19,9 +19,18 @@ rules. This file is an index, not a duplicate.
 - Workflow: `docs/standards/workflow.md` — beads, worktrees, spec-first epic bootstrap, agent patience
 - Documentation: `docs/standards/documentation.md` — docs hygiene, verification commands
 
+## Architecture Decisions
+After the user accepts an architecture design or direction, create or update a
+decision record before decomposing implementation tasks or starting
+implementation when the design includes a meaningful architecture choice,
+tradeoff, or approved exception. Decision records must capture context,
+decision, consequences, alternatives/reasoning, and link back to the design doc.
+They are living references, not replacements for design docs.
+
 ## Repo Reference
 - Docs home: `docs/README.md`
 - Repo map: `docs/repo-map.md`
+- Architecture decisions: `docs/architecture/decisions/`
 - Active design docs: `docs/plans/architect/`
 - Product briefs: `docs/plans/product/briefs/`
 - Audits and spelunks: `docs/spelunk/`

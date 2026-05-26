@@ -21,6 +21,11 @@
 11. When helper concerns are shared across multiple real package owners, centralize them in a shared library instead of duplicating the same helpers per package.
 12. Prefer decorators or shared helper functions for repeated boundaries when they keep ownership explicit and make cross-package behavior easier to audit.
 13. When a concern has both shared primitives and package-owned semantics, keep the shared primitives in the shared library and the package-owned semantics in a dedicated package-local subpackage.
+14. After the user accepts an architecture design or direction, create or update a decision
+    record before decomposition or implementation when the design includes a meaningful
+    architecture choice, tradeoff, or approved exception. Capture context, decision,
+    consequences, alternatives/reasoning, and a link back to the design doc. Decision records
+    are living references, not replacements for design docs.
 
 ## Boundary Model Rules
 1. Prefer canonical domain models as boundary models.

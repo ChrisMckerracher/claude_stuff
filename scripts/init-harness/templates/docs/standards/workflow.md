@@ -20,6 +20,8 @@
    - write or tighten the design doc first,
    - create the epic bead tied to that design doc,
    - branch the epic worktree,
+   - after the user accepts an architecture design or direction, create or update any required
+     decision record for meaningful architecture choices, tradeoffs, or approved exceptions,
    - then decompose into task beads and task worktrees before implementation.
 7. Default to that spec-first epic bootstrap unless the change is truly tiny and does not justify an epic.
 

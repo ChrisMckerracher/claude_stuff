@@ -116,11 +116,12 @@ Fallback chain: LSP -> AST (ast-grep/semgrep) -> Grep
 
 ## Human Validation Gates
 
-Three mandatory approval points where agents pause:
+Four mandatory approval points where agents pause:
 
 | Gate | When | Agent Says |
 |------|------|------------|
 | Design Review | After architect writes design doc | "Design draft complete. Review and approve/revise/discuss." |
+| Decision Record | After design approval | "Decision record updated. Proceeding to decomposition." |
 | Pre-Implementation | After decompose creates task tree | "Task tree created. Want me to spawn N Coding Agents?" |
 | Pre-Commit | After implementation complete | "Ready to commit?" |
 
@@ -128,6 +129,10 @@ Three mandatory approval points where agents pause:
 - Never skip mandatory gates
 - Silence is not approval - wait for explicit response
 - Human can always request changes at any gate
+- The Decision Record gate applies when the approved design includes a meaningful architecture
+  choice, tradeoff, or approved exception. Create or update an ADR/decision record with
+  context, decision, consequences, alternatives/reasoning, and a link back to the design doc
+  before decomposition or implementation.
 
 ## Common Workflows
 
@@ -135,6 +140,7 @@ Three mandatory approval points where agents pause:
 ```
 /product spec       # Write Gherkin feature spec (QA reviews)
 /architect          # Co-design with human (reads spec if exists)
+/architect          # Record accepted architecture decisions when required
 /decompose          # Create task tree
 /visualize          # See what's ready
 ```

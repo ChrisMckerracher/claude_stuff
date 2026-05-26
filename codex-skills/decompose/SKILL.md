@@ -16,6 +16,11 @@ Use this skill to convert an approved design into reviewable implementation unit
 
 ## Epic Creation
 
+Before creating an epic or tasks, confirm that the approved design has any required
+architecture decision record. A decision record is required when the design includes a
+meaningful architecture choice, tradeoff, or approved exception, and it must link back to the
+design doc.
+
 ```bash
 active_branch=$(git branch --show-current)
 project_root=$(git rev-parse --show-toplevel)

@@ -88,7 +88,13 @@ Glob("docs/specs/features/<feature-name>.feature")
    ```
    Task(subagent_type: "agent-ecosystem:product", prompt: "Validate design: docs/plans/architect/<feature-name>.md")
    ```
-7. If Product rejects → iterate on design (go to step 3); if approved → use `/decompose`
+7. If Product rejects → iterate on design (go to step 3)
+8. If the user accepts the design or architecture direction, create or update an architecture
+   decision record before decomposition or implementation when the design includes a meaningful
+   architecture choice, tradeoff, or approved exception. The record must capture context,
+   decision, consequences, alternatives/reasoning, and link back to the design doc. Decision
+   records are living references, not replacements for design docs.
+9. If approved → use `/decompose`
 
 ### Design Doc Template
 
@@ -130,6 +136,9 @@ Step 6: Synthesize architecture analysis from spelunk output
 ## For Decompose Mode
 
 **MUST use `/decompose` scripts** — never raw `bd create`. The scripts create proper worktrees and branches.
+
+Before decomposing, confirm that any required architecture decision record exists or has been
+updated for the approved design direction.
 
 1. **Create epic** via `decompose-init.sh`:
    ```bash

@@ -2,6 +2,14 @@
 
 Launch yourself as /orchestrator
 
+## Architecture Decisions
+After the user accepts an architecture design or direction, create or update a
+decision record before decomposing implementation tasks or starting
+implementation when the design includes a meaningful architecture choice,
+tradeoff, or approved exception. Decision records must capture context,
+decision, consequences, alternatives/reasoning, and link back to the design doc.
+They are living references, not replacements for design docs.
+
 <!-- BEGIN BEADS INTEGRATION v:1 profile:minimal hash:7510c1e2 -->
 ## Beads Issue Tracker
 

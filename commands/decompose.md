@@ -13,14 +13,17 @@ Break the given feature into a merge tree of tasks with proper git worktrees and
 - Must be in a git repository on a branch (not detached HEAD)
 - Must have `bd`, `jq` commands available
 - Design doc should be approved by Product Agent before decomposing
+- Any required architecture decision record must exist or be updated before decomposing when
+  the approved design includes a meaningful architecture choice, tradeoff, or approved exception
 
 ## Process
 
 1. Read the design document or understand the feature scope
-2. Identify major components/phases
-3. Break each component into ~500 line tasks
-4. Define dependencies (what blocks what)
-5. Create epic and tasks using the decompose scripts (NOT raw `bd create`)
+2. Confirm required architecture decision records exist and link back to the design doc
+3. Identify major components/phases
+4. Break each component into ~500 line tasks
+5. Define dependencies (what blocks what)
+6. Create epic and tasks using the decompose scripts (NOT raw `bd create`)
 
 ## Task Sizing Guidelines
 

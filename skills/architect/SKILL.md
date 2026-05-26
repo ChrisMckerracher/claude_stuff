@@ -68,7 +68,9 @@ Source file access is a boundary violation. Delegate immediately.
 3. **Checks for product brief** at `docs/plans/product/briefs/<feature-name>.md`
 4. For new features: iterative co-design with you
 5. For examine: **delegates to spelunker**, then produces architecture analysis
-6. For decompose: creates merge tree of tasks
+6. After design approval: creates or updates a decision record before decomposition when the
+   design includes a meaningful architecture choice, tradeoff, or approved exception
+7. For decompose: creates merge tree of tasks
 
 ## Capabilities
 
@@ -109,6 +111,12 @@ Step 5: Synthesize architecture analysis from spelunk output
 ## Decompose Mode
 
 When `/architect decompose` is invoked, use the `/decompose` scripts for epic and task creation — they wire up worktree + branch + dependencies in one shot. Direct `bd create`/`bd update` is sanctioned for the `--design` field linkage shown in the next section.
+
+Before decomposing, confirm that any required architecture decision record has been created or
+updated. A decision record is required after the user accepts a design or architecture direction
+when it includes a meaningful architecture choice, tradeoff, or approved exception. It must
+capture context, decision, consequences, alternatives/reasoning, and link back to the design
+doc. Decision records are living references, not replacements for design docs.
 
 ```bash
 # 1. Create epic (worktree + branch + bead)
